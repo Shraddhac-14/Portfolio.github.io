@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shraddha Chandrashekar | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0b0f0e;
+    --bg2: #111714;
+    --bg3: #171f1c;
+    --accent: #3ddc84;
+    --accent2: #00bfa5;
+    --accent-dim: rgba(61,220,132,0.12);
+    --text: #e8f0ec;
+    --text-dim: #8a9e93;
+    --border: rgba(61,220,132,0.15);
+    --card: #131a17;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    overflow-x: hidden;
+  }
+
+  /* --- NOISE OVERLAY --- */
+  body::before {
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events:none;
+    z-index:0;
+    opacity:0.4;
+  }
+
+  /* --- NAV --- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(11,15,14,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* --- HERO --- */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 100%);
+    opacity: 0.4;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(61,220,132,0.08) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    max-width: 900px;
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  .hero-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-label::before {
+    content: '';
+    display: inline-block;
+    width: 32px; height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    max-width: 560px;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.75rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.25s;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0b0f0e;
+    font-weight: 500;
+  }
+
+  .btn-primary:hover {
+    background: #5de899;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(61,220,132,0.25);
+  }
+
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .hero-roles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+  }
+
+  .role-badge {
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    color: var(--text-dim);
+    border: 1px dashed rgba(61,220,132,0.3);
+    padding: 0.35rem 0.85rem;
+    border-radius: 20px;
+    background: var(--accent-dim);
+  }
+
+  /* --- SECTIONS --- */
+  section {
+    padding: 6rem 3rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-num {
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    font-weight: 500;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 200px;
+  }
+
+  /* --- ABOUT --- */
+  #about .about-inner {
+    max-width: 720px;
+  }
+
+  .about-text p {
+    color: var(--text-dim);
+    font-size: 0.88rem;
+    line-height: 1.9;
+    margin-bottom: 1.2rem;
+  }
+
+  .about-text p strong {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .stat-box {
+    background: var(--card);
+    padding: 1.75rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  /* --- SKILLS --- */
+  .skills-track-row {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1.75rem;
+    flex-wrap: wrap;
+  }
+
+  .skills-track-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    border: 1px dashed rgba(61,220,132,0.3);
+    padding: 0.35rem 1rem;
+    border-radius: 20px;
+    background: var(--accent-dim);
+  }
+
+  #skills .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.75rem;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+
+  .skill-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+  }
+
+  .skill-card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag {
+    background: var(--accent-dim);
+    color: var(--accent);
+    padding: 0.3rem 0.7rem;
+    border-radius: 3px;
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    border: 1px solid rgba(61,220,132,0.2);
+  }
+
+  /* --- EXPERIENCE --- */
+  #experience .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding-left: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -0.4rem; top: 0.4rem;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px rgba(61,220,132,0.5);
+  }
+
+  .timeline-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .timeline-role {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .timeline-company {
+    color: var(--accent);
+    font-size: 0.8rem;
+  }
+
+  .timeline-period {
+    margin-left: auto;
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+    background: var(--accent-dim);
+    padding: 0.2rem 0.6rem;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+  }
+
+  .timeline-desc {
+    color: var(--text-dim);
+    font-size: 0.82rem;
+    line-height: 1.8;
+  }
+
+  .timeline-desc li {
+    margin-bottom: 0.5rem;
+    padding-left: 1rem;
+    position: relative;
+    list-style: none;
+  }
+
+  .timeline-desc li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.7rem;
+  }
+
+  /* --- PROJECTS --- */
+  .project-filters {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+
+  .filter-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    padding: 0.45rem 1rem;
+    border-radius: 4px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .filter-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0b0f0e;
+    font-weight: 500;
+  }
+
+  .filter-count {
+    background: rgba(0,0,0,0.2);
+    padding: 0.1rem 0.4rem;
+    border-radius: 10px;
+    font-size: 0.65rem;
+  }
+
+  .project-card.hidden { display: none; }
+
+  #projects .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.75rem;
+    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .project-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(61,220,132,0.08);
+  }
+
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .project-icon {
+    font-size: 1.5rem;
+  }
+
+  .project-link {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    border: 1px solid var(--border);
+    padding: 0.3rem 0.7rem;
+    border-radius: 3px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .project-link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .project-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .project-desc {
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    line-height: 1.7;
+    flex: 1;
+  }
+
+  /* --- EDUCATION --- */
+  #education .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem;
+    transition: border-color 0.25s;
+  }
+
+  .edu-card:hover { border-color: var(--accent); }
+
+  .edu-degree {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .edu-school {
+    color: var(--accent);
+    font-size: 0.82rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .edu-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    margin-bottom: 1rem;
+  }
+
+  .edu-courses {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  /* --- PUBLICATIONS --- */
+  #publications .pub-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .pub-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 1.5rem;
+    transition: background 0.2s;
+  }
+
+  .pub-item:hover { background: var(--bg3); }
+
+  .pub-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+  }
+
+  .pub-meta {
+    color: var(--text-dim);
+    font-size: 0.73rem;
+    line-height: 1.6;
+  }
+
+  .pub-doi {
+    color: var(--accent);
+    font-size: 0.7rem;
+    margin-top: 0.3rem;
+  }
+
+  /* --- CONTACT --- */
+  #contact {
+    text-align: center;
+  }
+
+  #contact .contact-inner {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .contact-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .contact-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .contact-sub {
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  /* --- FOOTER --- */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-dim);
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+  }
+
+  footer span { color: var(--accent); }
+
+  /* --- ANIMATIONS --- */
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(24px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* --- RESPONSIVE --- */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    #hero { padding: 0 1.5rem; }
+    #about .about-inner { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    .timeline-period { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SC</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#publications">Research</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-label">Open to internships · Data Science · AI/ML · Software Engineering</div>
+    <h1>Shraddha<br/><em>Chandrashekar</em></h1>
+    <p class="hero-desc">
+      MS Data Science student at UMD with hands-on experience in data engineering, machine learning, and scalable software systems. I build things that are fast, intelligent, and production-ready — and I'm eager to bring that energy to the right team.
+    </p>
+    <div class="hero-cta">
+      <a href="/cdn-cgi/l/email-protection#6a1902180b0e0e020b4409020b040e180b19020f010b18192a0d070b030644090507" class="btn btn-primary">↗ Get in Touch</a>
+      <a href="https://github.com/Shraddhac-14" target="_blank" class="btn btn-outline">GitHub</a>
+      <a href="https://www.linkedin.com/in/shraddha-c" target="_blank" class="btn btn-outline">LinkedIn</a>
+    </div>
+    <div class="hero-roles">
+      <span class="role-badge">📊 Data Science Intern</span>
+      <span class="role-badge">🤖 AI / ML Intern</span>
+      <span class="role-badge">💻 Software Engineering Intern</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header fade-in">
+    <span class="section-num">01</span>
+    <h2 class="section-title">About</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-inner fade-in">
+    <div class="about-text">
+      <p>
+        I'm a <strong>Data Science & Software Engineering practitioner</strong> who loves working at the intersection of intelligent systems and scalable infrastructure — from training ML models to deploying production-grade data pipelines.
+      </p>
+      <p>
+        My experience spans <strong>data engineering</strong> (ETL, Airflow, Spark, distributed systems), <strong>AI/ML</strong> (deep learning, NLP, computer vision), and <strong>software engineering</strong> (Python, Flask, REST APIs, cloud platforms). I'm comfortable across the stack and thrive in ambiguous, fast-moving environments.
+      </p>
+      <p>
+        Currently pursuing my <strong>MS in Data Science</strong> at the University of Maryland, College Park, I'm actively looking for internship roles in Data Science, AI/ML, or Software Engineering where I can ship real impact.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header fade-in">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Skills</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-track-row fade-in">
+    <div class="skills-track-label">📊 Data Science</div>
+    <div class="skills-track-label">🤖 AI / ML</div>
+    <div class="skills-track-label">💻 Software Engineering</div>
+  </div>
+  <div class="skills-grid fade-in">
+
+    <div class="skill-card">
+      <div class="skill-card-title">📊 Data Science & Analytics</div>
+      <div class="skill-tags">
+        <span class="tag">ETL Pipeline Design</span>
+        <span class="tag">Apache Airflow</span>
+        <span class="tag">Apache Spark</span>
+        <span class="tag">Hive</span>
+        <span class="tag">Hadoop</span>
+        <span class="tag">Batch Processing</span>
+        <span class="tag">Data Governance</span>
+        <span class="tag">Tableau</span>
+        <span class="tag">Power BI</span>
+        <span class="tag">Dash</span>
+        <span class="tag">Snowflake</span>
+        <span class="tag">Redshift</span>
+        <span class="tag">dbt</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-title">🤖 AI / Machine Learning</div>
+      <div class="skill-tags">
+        <span class="tag">Deep Learning</span>
+        <span class="tag">CNNs</span>
+        <span class="tag">NLP</span>
+        <span class="tag">Transformers</span>
+        <span class="tag">Computer Vision</span>
+        <span class="tag">TensorFlow</span>
+        <span class="tag">PyTorch</span>
+        <span class="tag">Scikit-learn</span>
+        <span class="tag">Pandas</span>
+        <span class="tag">NumPy</span>
+        <span class="tag">Jupyter</span>
+        <span class="tag">GenAI Tools</span>
+        <span class="tag">GitHub Copilot</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-title">💻 Software Engineering</div>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">SQL</span>
+        <span class="tag">R</span>
+        <span class="tag">Bash</span>
+        <span class="tag">Flask</span>
+        <span class="tag">REST APIs</span>
+        <span class="tag">SQLAlchemy</span>
+        <span class="tag">JSON</span>
+        <span class="tag">XML</span>
+        <span class="tag">OOP</span>
+        <span class="tag">Modular Codebases</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-title">☁ Cloud & Infrastructure</div>
+      <div class="skill-tags">
+        <span class="tag">AWS</span>
+        <span class="tag">Azure</span>
+        <span class="tag">GCP</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Git</span>
+        <span class="tag">Linux</span>
+        <span class="tag">CI/CD</span>
+        <span class="tag">Distributed Systems</span>
+        <span class="tag">Workflow Orchestration</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header fade-in">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline fade-in">
+
+    <div class="timeline-item">
+      <div class="timeline-meta">
+        <span class="timeline-role">Machine Learning Engineer</span>
+        <span class="timeline-company">Sensei Technologies Pvt Ltd</span>
+        <span class="timeline-period">Jun 2024 – Jun 2025</span>
+      </div>
+      <ul class="timeline-desc">
+        <li>Designed and deployed scalable ETL pipelines in Python & SQL to process <strong>500K+ daily records</strong> across distributed data systems, reducing operational data failures by 28%.</li>
+        <li>Built Airflow-style workflow orchestration for scheduling, monitoring, and dependency management across batch and interactive data flows — improving data governance coverage by 35%.</li>
+        <li>Developed <strong>Power BI dashboards</strong> integrating data from 3+ business systems, reducing pipeline integration overhead by 35% across multi-vertical production deployments.</li>
+        <li>Leveraged GenAI tools (GitHub Copilot, ChatGPT) to accelerate ETL script generation, cut manual reporting overhead by 45%, and reduce incident response time by 32%.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-meta">
+        <span class="timeline-role">Data Science Intern</span>
+        <span class="timeline-company">Sensei Technologies Pvt Ltd</span>
+        <span class="timeline-period">Jun 2023 – Aug 2023</span>
+      </div>
+      <ul class="timeline-desc">
+        <li>Built Python & Flask-based ETL pipelines with Airflow-style scheduling, scaling batch processing to <strong>10,000+ records/day</strong> while improving reporting accuracy by 75%.</li>
+        <li>Designed Tableau and Power BI solutions translating complex business requirements into actionable dashboards, achieving 40% improved data extraction throughput.</li>
+        <li>Maintained data workflows across 200K+ records, troubleshooting distributed processing bottlenecks and improving audit traceability by 18%.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-meta">
+        <span class="timeline-role">Machine Learning Intern</span>
+        <span class="timeline-company">Centre for Development of Telematics (CDOT)</span>
+        <span class="timeline-period">Nov 2022 – Dec 2022</span>
+      </div>
+      <ul class="timeline-desc">
+        <li>Architected a scalable multilingual ETL pipeline spanning <strong>10+ language-specific data sources</strong>, improving data accessibility by 84% and reducing downstream errors by 76%.</li>
+        <li>Automated data workflows using GenAI-assisted Python scripting and SQL optimization, applying Spark-style distributed computing across large annotated corpora.</li>
+        <li>Documented end-to-end ETL workflow logic enabling structured knowledge transfer, reducing pipeline onboarding time by 30%.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header fade-in">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Projects</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- Filter Tabs -->
+  <div class="project-filters fade-in">
+    <button class="filter-btn active" data-filter="all">All <span class="filter-count">14</span></button>
+    <button class="filter-btn" data-filter="ai-ml">🤖 AI / ML</button>
+    <button class="filter-btn" data-filter="data">📊 Data Science</button>
+    <button class="filter-btn" data-filter="swe">💻 Software Eng</button>
+    <button class="filter-btn" data-filter="blockchain">⛓ Blockchain</button>
+  </div>
+
+  <div class="projects-grid fade-in" id="projects-grid">
+
+    <div class="project-card" data-cat="ai-ml">
+      <div class="project-header">
+        <span class="project-icon">💬</span>
+        <a href="https://github.com/Shraddhac-14/Emotion-Aware-Mental-Health-Insight---2" target="_blank" class="project-link">↗ GitHub</a>
+      </div>
+      <div class="project-name">Emotion-Aware Mental Health Insight</div>
+      <p class="project-desc">GRU-based RNN + VADER sentiment analysis on Reddit mental health communities (r/Anxiety, r/depression, r/SuicideWatch). Predicts users' emotional tone. Published in Future Generation Computer Systems (FGCS).</p>
+      <div class="skill-tags">
+        <span class="tag">PyTorch</span><span class="tag">GRU</span><span class="tag">NLP</span><span class="tag">VADER</span><span class="tag">Reddit API</span><span class="tag">Published</span>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="ai-ml">
+      <div class="project-header">
+        <span class="project-icon">🧠</span>
+        <a href="https://github.com/Shraddhac-14/Brain-Tumor-Classification-with-AI" target="_blank" class="project-link">↗ GitHub</a>
+      </div>
+      <div class="project-name">Brain Tumor Classification with AI</div>
+      <p class="project-desc">CNN-based deep learning model classifying brain tumor types from MRI scans using transfer learning. Trained on GPU with Python and TensorFlow/Keras.</p>
+      <div class="skill-tags">
+        <span class="tag">Python</span><span class="tag">CNNs</span><span class="tag">TensorFlow</span><span class="tag">Transfer Learning</span><span class="tag">Jupyter</span>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="ai-ml">
+      <div class="project-header">
+        <span class="project-icon">🐾</span>
+        <a href="https://github.com/Shraddhac-14/AI-Powered-Animal-Emotion-Detection" target="_blank" class="project-link">↗ GitHub</a>
+      </div>
+      <div class="project-name">AI-Powered Animal Emotion Detection</div>
+      <p class="project-desc">CNN with batch normalization and dropout to classify animal facial expressions (Happy, Sad, Angry) from images. Achieved 94.67% training accuracy with a GUI interface for real-time predictions.</p>
+      <div class="skill-tags">
+        <span class="tag">Python</span><span class="tag">CNNs</span><span class="tag">TensorFlow</span><span class="tag">Computer Vision</span><span class="tag">OpenCV</span>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="ai-ml">
+      <div class="project-header">
+        <span class="project-icon">📰</span>
+        <a href="https://github.com/Shraddhac-14/Fake-News-FactCheck-AI" target="_blank" class="project-link">↗ GitHub</a>
+      </div>
+      <div class="project-name">Fake News FactCheck AI</div>
+      <p class="project-desc">NLP pipeline classifying news articles as true or false using TF-IDF, Logistic Regression, SVM, and Random Forest on the LIAR dataset. Includes GridSearchCV tuning and SHAP-based model interpretability.</p>
+      <div class="skill-tags">
+        <span class="tag">Python</span><span class="tag">NLP</span><span class="tag">scikit-learn</span><span class="tag">TF-IDF</span><span class="tag">SHAP</span>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="ai-ml">
+      <div class="project-header">
+        <span class="project-icon">💬</span>
+        <a href="https://github.com/Shraddhac-14/Text-Meaning-Analysis-using-Ai" target="_blank" class="project-link">↗ GitHub</a>
+      </div>
+      <div class="project-name">Text Meaning Analysis using AI</div>
+      <p class="project-desc">NLP application for deep semantic analysis of text — extracting meaning, context, and sentiment from unstructured data using transformer-based models.</p>
+      <div class="skill-tags">
+        <span class="tag">Python</span><span class="tag">NLP</span><span class="tag">Transformers</span><span class="tag">Semantic Analysis</span>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="data">
+      <div class="project-header">
+        <span class="project-icon">📉</span>
+        <a href="https://github.com/Shraddhac-14/Customer-Retention-Forecasting-and-Churn-Risk-Assessment" target="_blank" class="project-link">↗ GitHub</a>
+      </div>
+      <div class="project-name">Customer Retention & Churn Risk Assessment</div>
+      <p class="project-desc">Combines survival analysis (Kaplan-Meier, Cox proportional hazards) with a Random Forest churn model (F1: 0.62, ROC-AUC: 0.85). Flask web app visualizes SHAP values, survival curves, and customer lifetime value.</p>
+      <div class="skill-tags">
+        <span class="tag">Python</span><span class="tag">Survival Analysis</span><span class="tag">Random Forest</span><span class="tag">SHAP</span><span class="tag">Flask</span><span class="tag">Heroku</span>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="data">
+      <div class="project-header">
+        <span class="project-icon">⚙️</span>
+        <a href="https://github.com/Shraddhac-14/Predictive-Maintenance-with-Sensor-Data" target="_blank" class="project-link">↗ GitHub</a>
+      </div>
+      <div class="project-name">Predictive Maintenance with Sensor Data</div>
+      <p class="project-desc">Analyzes machinery sensor data to predict equipment failures using Random Forest and TensorFlow deep learning. Simulates real-time sensor data and auto-generates PDF performance reports.</p>
+      <div class="skill-tags">
+        <span class="tag">Python</span><span class="tag">TensorFlow</span><span class="tag">scikit-learn</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="swe">
+      <div class="project-header">
+        <span class="project-icon">🌐</span>
+        <a href="https://github.com/Shraddhac-14/RuralConnect" target="_blank" class="project-link">↗ GitHub</a>
+      </div>
+      <div class="project-name">RuralConnect — Bridging the Digital Divide</div>
+      <p class="project-desc">Full-stack platform bridging the digital divide in rural communities with AI-powered multilingual chatbots, telemedicine tools, and predictive analytics for agriculture and infrastructure. Published in IJARCCE 2024.</p>
+      <div class="skill-tags">
+        <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">JavaScript</span><span class="tag">NLP</span><span class="tag">Cloud</span><span class="tag">Published</span>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="swe">
+      <div class="project-header">
+        <span class="project-icon">🔬</span>
+        <a href="https://github.com/Shraddhac-14/Comprehensive-Semantic-and-Software-Analysis-Suite" target="_blank" class="project-link">↗ GitHub</a>
+      </div>
+      <div class="project-name">Semantic & Software Analysis Suite</div>
+      <p class="project-desc">A browser extension + backend suite for semantic and software analysis — includes NLP-powered document understanding, code comparison, topic extraction, and a Flask web interface.</p>
+      <div class="skill-tags">
+        <span class="tag">Python</span><span class="tag">Flask</span><span class="tag">NLP</span><span class="tag">Browser Extension</span><span class="tag">HTML/CSS</span>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="swe">
+      <div class="project-header">
+        <span class="project-icon">🔍</span>
+        <a href="https://github.com/Shraddhac-14/Automated-Web-Scraping-Toolkit" target="_blank" class="project-link">↗ GitHub</a>
+      </div>
+      <div class="project-name">Automated Web Scraping Toolkit</div>
+      <p class="project-desc">Modular Python toolkit for automated web scraping with pagination handling, scheduling, and structured data extraction into clean pipelines. Production-ready and reusable.</p>
+      <div class="skill-tags">
+        <span class="tag">Python</span><span class="tag">BeautifulSoup</span><span class="tag">ETL</span><span class="tag">Automation</span><span class="tag">Scheduling</span>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="blockchain">
+      <div class="project-header">
+        <span class="project-icon">⛓</span>
+        <a href="https://github.com/Shraddhac-14/BYTECHAIN-A-Custom-Blockchain-Implementation" target="_blank" class="project-link">↗ GitHub</a>
+      </div>
+      <div class="project-name">BYTECHAIN — Custom Blockchain</div>
+      <p class="project-desc">Full custom blockchain built from scratch in Python — hashing, proof-of-work, transaction management, and chain validation. No external blockchain libraries used.</p>
+      <div class="skill-tags">
+        <span class="tag">Python</span><span class="tag">Blockchain</span><span class="tag">Cryptography</span><span class="tag">Proof-of-Work</span>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="blockchain">
+      <div class="project-header">
+        <span class="project-icon">🔗</span>
+        <a href="https://github.com/Shraddhac-14/Blockchain-Simulator" target="_blank" class="project-link">↗ GitHub</a>
+      </div>
+      <div class="project-name">Blockchain Simulator</div>
+      <p class="project-desc">Interactive blockchain simulator in Python for visualizing block creation, chain validation, and consensus mechanisms. Great for educational and experimental use.</p>
+      <div class="skill-tags">
+        <span class="tag">Python</span><span class="tag">Blockchain</span><span class="tag">Simulation</span><span class="tag">Visualization</span>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="blockchain">
+      <div class="project-header">
+        <span class="project-icon">📜</span>
+        <a href="https://github.com/Shraddhac-14/Smart-Contract-Sentinel" target="_blank" class="project-link">↗ GitHub</a>
+      </div>
+      <div class="project-name">Smart Contract Sentinel</div>
+      <p class="project-desc">Tool for creating, managing, and visualizing smart contracts with AES encryption, Firebase real-time storage, and D3.js interactive contract visualization on a web interface.</p>
+      <div class="skill-tags">
+        <span class="tag">Python</span><span class="tag">Firebase</span><span class="tag">Encryption</span><span class="tag">D3.js</span><span class="tag">Smart Contracts</span>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="blockchain">
+      <div class="project-header">
+        <span class="project-icon">₿</span>
+        <a href="https://github.com/Shraddhac-14/Decentralized-Crypto-Asset-Transfer-System" target="_blank" class="project-link">↗ GitHub</a>
+      </div>
+      <div class="project-name">Decentralized Crypto Asset Transfer System</div>
+      <p class="project-desc">A decentralized system for peer-to-peer crypto asset transfers built on blockchain principles with secure transaction handling and wallet management.</p>
+      <div class="skill-tags">
+        <span class="tag">Python</span><span class="tag">Blockchain</span><span class="tag">Decentralized</span><span class="tag">Cryptography</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header fade-in">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Education</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="edu-grid fade-in">
+
+    <div class="edu-card">
+      <div class="edu-degree">MS in Data Science</div>
+      <div class="edu-school">University of Maryland, College Park</div>
+      <div class="edu-meta">
+        <span>College Park, MD</span>
+        <span>Sept 2025 – May 2027</span>
+      </div>
+      <div class="edu-courses">
+        <span class="tag">Machine Learning</span>
+        <span class="tag">Data Engineering</span>
+        <span class="tag">Distributed Systems</span>
+        <span class="tag">NLP</span>
+      </div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-degree">BE in Information Science & Engineering</div>
+      <div class="edu-school">Global Academy of Technology, India</div>
+      <div class="edu-meta">
+        <span>Bangalore, India</span>
+        <span>2020 – 2024</span>
+      </div>
+      <div style="margin-bottom:0.75rem; font-size:0.78rem; color:var(--accent);">GPA: 3.2 / 4.0</div>
+      <div class="edu-courses">
+        <span class="tag">Data Structures</span>
+        <span class="tag">OS</span>
+        <span class="tag">DBMS</span>
+        <span class="tag">Web Development</span>
+        <span class="tag">AI/ML</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="section-header fade-in">
+    <span class="section-num">06</span>
+    <h2 class="section-title">Research</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="pub-list fade-in">
+
+    <div class="pub-item">
+      <div class="pub-title">A Systematic Survey of Techniques for Document Processing and Natural Language Understanding</div>
+      <div class="pub-meta">S. R. Suresh, Shraddha C, S. Kiran, S. Chidaravalli · IJARCCE, Vol. 13, Issue 1 · Jan 2024</div>
+      <div class="pub-doi">DOI: 10.17148/IJARCCE.2024.13126</div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-title">RuralConnect: Bridging Digital Divide Between Rural Communities</div>
+      <div class="pub-meta">Shraddha C, S. R. Suresh, P. Likith · IJARCCE, Vol. 13, Issue 10 · Oct 2024</div>
+      <div class="pub-doi">DOI: 10.17148/IJARCCE.2024.131021</div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-title">Development of Deepfakes Detection Model Using Deep Learning Framework</div>
+      <div class="pub-meta">L. P, S. R. Suresh, Shraddha C · IJARCCE, Vol. 13, Issue 10 · Oct 2024</div>
+      <div class="pub-doi">DOI: 10.17148/IJARCCE.2024.131023</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner fade-in">
+    <div class="section-header" style="justify-content:center; margin-bottom:1.5rem;">
+      <span class="section-num">07</span>
+      <h2 class="section-title">Contact</h2>
+    </div>
+    <h3 class="contact-title">Let's build something<br/><em>meaningful together.</em></h3>
+    <p class="contact-sub">
+      Open to internships in Data Science, AI/ML, and Software Engineering — as well as research collaborations and interesting technical problems.<br/>
+      Based in College Park, MD.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:shraddha.chandrashekars@gmail.com" class="btn btn-primary">↗ Send an Email</a>
+      <a href="https://github.com/Shraddhac-14" target="_blank" class="btn btn-outline">GitHub</a>
+      <a href="https://www.linkedin.com/in/shraddha-c" target="_blank" class="btn btn-outline">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2025 <span>Shraddha Chandrashekar</span></div>
+  <div>shraddha.chandrashekars@gmail.com</div>
+  <div>College Park, MD</div>
+</footer>
+
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Project filters
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('.project-card').forEach(card => {
+        if (filter === 'all' || card.dataset.cat === filter) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
