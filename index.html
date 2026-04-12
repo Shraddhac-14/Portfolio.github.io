@@ -492,6 +492,21 @@
 
   .project-card.hidden { display: none; }
 
+  .project-card {
+    position: relative;
+  }
+
+  .project-badge {
+    font-size: 0.68rem;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    background: var(--accent-dim);
+    border: 1px solid rgba(61,220,132,0.25);
+    padding: 0.2rem 0.6rem;
+    border-radius: 3px;
+    font-family: 'DM Mono', monospace;
+  }
+
   #projects .projects-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -931,7 +946,7 @@
 
   <!-- Filter Tabs -->
   <div class="project-filters fade-in">
-    <button class="filter-btn active" data-filter="all">All <span class="filter-count">14</span></button>
+    <button class="filter-btn active" data-filter="all">All <span class="filter-count">17</span></button>
     <button class="filter-btn" data-filter="ai-ml">🤖 AI / ML</button>
     <button class="filter-btn" data-filter="data">📊 Data Science</button>
     <button class="filter-btn" data-filter="swe">💻 Software Eng</button>
@@ -939,6 +954,43 @@
   </div>
 
   <div class="projects-grid fade-in" id="projects-grid">
+
+    <!-- NEW FEATURED PROJECTS -->
+    <div class="project-card" data-cat="ai-ml">
+      <div class="project-header">
+        <span class="project-icon">🏗️</span>
+        <span class="project-badge">Ongoing · Apr 2025</span>
+      </div>
+      <div class="project-name">Sensei AI Platform — Enterprise AI Replacement System</div>
+      <p class="project-desc">Production-grade full-stack AI platform engineered to autonomously replace the entire operational and engineering infrastructure of a domain-specific enterprise software company. Delivered 4 fully operational AI modules — LoanOS (NPA Early Warning with XGBoost on 307K+ loan records, AUC-ROC 0.77), WealthOS, AuditAI (replaces 2-week audit with 4-minute Claude-powered pipeline), and AppForge (LLM-driven code & schema generation) — across FastAPI microservices, async PostgreSQL, Redis, and modular ML inference. 7 additional domain modules in active development across fintech, healthcare, NGO, and agricultural research verticals.</p>
+      <div class="skill-tags">
+        <span class="tag">Python</span><span class="tag">React</span><span class="tag">FastAPI</span><span class="tag">XGBoost</span><span class="tag">Claude API</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">SHAP</span><span class="tag">LLM</span>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="ai-ml">
+      <div class="project-header">
+        <span class="project-icon">⚡</span>
+        <span class="project-badge">Jan 2025</span>
+      </div>
+      <div class="project-name">GPT-2 Inference Engine — From Scratch</div>
+      <p class="project-desc">Full reimplementation of the GPT-2 (117M parameter) transformer forward pass in pure Python and NumPy — no inference framework. Hand-coded multi-head self-attention with causal masking, layer norm, GELU, and residual connections across 12 transformer blocks, loading weights directly from HuggingFace into raw NumPy arrays. Engineered a pre-allocated KV-cache reducing attention complexity from O(n²) to O(1) per token (1.5× speedup), vectorised batched inference via NumPy broadcasting (2.9× throughput), and INT8 quantisation across all 48 linear layers compressing the model from 497.8 MB to 243 MB (2.05× compression).</p>
+      <div class="skill-tags">
+        <span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Transformers</span><span class="tag">KV-Cache</span><span class="tag">INT8 Quantisation</span><span class="tag">HuggingFace</span><span class="tag">cProfile</span>
+      </div>
+    </div>
+
+    <div class="project-card" data-cat="data">
+      <div class="project-header">
+        <span class="project-icon">🔧</span>
+        <span class="project-badge">Mar 2025</span>
+      </div>
+      <div class="project-name">Self-Healing Data Pipeline with AI Root-Cause Analysis</div>
+      <p class="project-desc">Production-style ETL pipeline ingesting 891-record datasets through schema validation, type enforcement, and SQLite persistence. A fault injection layer probabilistically corrupts data across 4 failure modes (null injection, schema drift, type mismatch, duplicates). An AI observability layer powered by a local Ollama LLM (llama3.2) tails structured logs, classifies failures, and auto-applies pandas repair code directly against the live database — escalating unknown failures to auto-generated markdown incident reports. Includes a Streamlit dashboard with live health, MTTR metrics, and a chaos mode firing random faults every 30 seconds.</p>
+      <div class="skill-tags">
+        <span class="tag">Python</span><span class="tag">Ollama</span><span class="tag">LLM</span><span class="tag">SQLite</span><span class="tag">Streamlit</span><span class="tag">ETL</span><span class="tag">Pandas</span><span class="tag">Observability</span>
+      </div>
+    </div>
 
     <div class="project-card" data-cat="ai-ml">
       <div class="project-header">
@@ -1198,7 +1250,7 @@
       Based in College Park, MD.
     </p>
     <div class="contact-links">
-      <a href="mailto:shraddha.chandrashekars@gmail.com" class="btn btn-primary">↗ Send an Email</a>
+      <a href="/cdn-cgi/l/email-protection#5b2833293a3f3f333a7538333a353f293a28333e303a29281b3c363a323775383436" class="btn btn-primary">↗ Send an Email</a>
       <a href="https://github.com/Shraddhac-14" target="_blank" class="btn btn-outline">GitHub</a>
       <a href="https://www.linkedin.com/in/shraddha-c" target="_blank" class="btn btn-outline">LinkedIn</a>
     </div>
@@ -1208,12 +1260,12 @@
 <!-- FOOTER -->
 <footer>
   <div>© 2025 <span>Shraddha Chandrashekar</span></div>
-  <div>shraddha.chandrashekars@gmail.com</div>
+  <div><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="5b2833293a3f3f333a7538333a353f293a28333e303a29281b3c363a323775383436">[email&#160;protected]</a></div>
   <div>College Park, MD</div>
 </footer>
 
 
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
   // Scroll reveal
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(e => {
@@ -1231,17 +1283,17 @@
     btn.addEventListener('click', () => {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      const filter = btn.dataset.filter;
+      const filter = btn.dataset.dataset.filter;
       document.querySelectorAll('.project-card').forEach(card => {
-        if (filter === 'all' || card.dataset.cat === filter) {
+        if (filter === 'all') {
           card.classList.remove('hidden');
         } else {
-          card.classList.add('hidden');
+          const cats = card.dataset.cat ? card.dataset.cat.split(' ') : [];
+          card.classList.toggle('hidden', !cats.includes(filter));
         }
       });
     });
   });
 </script>
-
 </body>
 </html>
